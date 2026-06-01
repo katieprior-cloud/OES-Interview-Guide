@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Prep — Octopus Energy Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:        #FF48D8;
+    --helio:       #F050F8;
+    --cyan:        #60F0F8;
+    --black:       #100030;
+    --black-soft:  #1a0845;
+    --black-card:  #1e0e4a;
+    --black-border:#2e1a6a;
+    --text-primary:#ffffff;
+    --text-muted:  rgba(255,255,255,0.65);
+    --text-hint:   rgba(255,255,255,0.4);
+    --grad-brand:  linear-gradient(135deg, var(--pink) 0%, var(--helio) 50%, var(--cyan) 100%);
+    --grad-hero:   linear-gradient(135deg, #1a0050 0%, #100030 60%, #0a0028 100%);
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* GRADIENT TEXT UTILITY */
+  .grad-text {
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(16, 0, 48, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--black-border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-octopus {
+    font-size: 26px;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover {
+    background: rgba(255, 72, 216, 0.12);
+    color: var(--pink);
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--grad-hero);
+    padding: 88px 2rem 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow-1 {
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(240, 80, 248, 0.18) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(96, 240, 248, 0.12) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-octo {
+    position: absolute;
+    bottom: -10px; right: 5%;
+    font-size: 200px;
+    opacity: 0.07;
+    line-height: 1;
+    pointer-events: none;
+    filter: grayscale(0.3);
+  }
+
+  .hero-inner { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 72, 216, 0.4);
+    border-radius: 100px;
+    padding: 5px 16px;
+    margin-bottom: 24px;
+    color: var(--pink);
+    background: rgba(255, 72, 216, 0.08);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 22px;
+    color: #fff;
+  }
+
+  .hero h1 .brand-word {
+    display: block;
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.65;
+    margin-bottom: 44px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+    border: 1px solid var(--black-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(4px);
+  }
+
+  .hero-stat {
+    flex: 1;
+    min-width: 120px;
+    padding: 20px 24px;
+    border-right: 1px solid var(--black-border);
+  }
+
+  .hero-stat:last-child { border-right: none; }
+
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--text-hint);
+    letter-spacing: 0.03em;
+  }
+
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 0 2rem 80px; }
+
+  /* SECTION */
+  section { padding: 64px 0; border-bottom: 1px solid var(--black-border); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  .section-intro {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 620px;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; gap: 14px; }
+  .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+  .card {
+    background: var(--black-card);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--black-border);
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: rgba(255, 72, 216, 0.5); }
+
+  .card-icon {
+    width: 42px; height: 42px;
+    background: rgba(255, 72, 216, 0.12);
+    border: 1px solid rgba(255, 72, 216, 0.25);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* DIVISION LIST */
+  .division-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .division {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s;
+  }
+
+  .division:hover { border-color: rgba(96, 240, 248, 0.4); }
+
+  .division-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  .division-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .division-desc { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    position: relative;
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    margin: 32px 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,72,216,0.15) 0%, rgba(240,80,248,0.1) 50%, rgba(96,240,248,0.1) 100%);
+    border: 1px solid rgba(255,72,216,0.3);
+  }
+
+  .highlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--grad-brand);
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  .highlight p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.88);
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FUNDING TIMELINE */
+  .funding-timeline { display: flex; flex-direction: column; gap: 0; position: relative; padding-left: 32px; }
+
+  .funding-timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--pink), var(--helio), var(--cyan), transparent);
+  }
+
+  .funding-entry { position: relative; padding: 0 0 30px; }
+
+  .funding-entry::before {
+    content: '';
+    position: absolute;
+    left: -27px; top: 5px;
+    width: 14px; height: 14px;
+    background: var(--pink);
+    border-radius: 50%;
+    border: 3px solid var(--black);
+    box-shadow: 0 0 0 2px var(--pink);
+  }
+
+  .funding-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--pink);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .funding-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 5px; }
+  .funding-note { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+
+  /* AWARD GRID */
+  .award-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  .award-badge {
+    border: 1px solid var(--black-border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    background: var(--black-card);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .award-badge:hover { border-color: rgba(255, 72, 216, 0.4); }
+
+  .award-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: rgba(244, 164, 0, 0.1);
+    border: 1px solid rgba(244, 164, 0, 0.25);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .award-title { font-size: 13px; font-weight: 600; color: #fff; line-height: 1.4; }
+  .award-body { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+
+  /* TRAITS */
+  .trait-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+
+  .trait {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--black-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--black-border);
+    transition: border-color 0.2s;
+  }
+
+  .trait:hover { border-color: rgba(96, 240, 248, 0.35); }
+
+  .trait-mark { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .trait-text strong { display: block; font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .trait-text span { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* WATCHOUTS */
+  .watchout-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .watchout {
+    display: flex;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--helio);
+    background: rgba(240, 80, 248, 0.07);
+    align-items: flex-start;
+  }
+
+  .watchout-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .watchout p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.65; }
+  .watchout strong { font-weight: 600; color: #fff; }
+
+  /* TIPS */
+  .tips-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .tip {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 20px 22px;
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s;
+  }
+
+  .tip:hover { border-color: rgba(255,72,216,0.4); }
+
+  .tip-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 28px;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .tip-text strong { display: block; font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 5px; }
+  .tip-text span { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  /* EDIT BANNER */
+  .edit-banner {
+    background: rgba(96, 240, 248, 0.07);
+    border: 1px solid rgba(96, 240, 248, 0.25);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: rgba(96, 240, 248, 0.85);
+  }
+
+  .edit-banner strong { font-weight: 600; color: var(--cyan); }
+
+  /* STAT BOX */
+  .stat-box {
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-top: 36px;
+  }
+
+  .stat-box-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+    margin-top: 16px;
+  }
+
+  .stat-box-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-box-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  /* CULTURE LIST */
+  .culture-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .culture-list li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-left: 22px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .culture-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-weight: 500;
+  }
+
+  /* BLOCKQUOTE */
+  blockquote {
+    border-left: 3px solid var(--pink);
+    padding: 10px 22px;
+    margin: 28px 0;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  blockquote cite {
+    display: block;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--pink);
+    margin-top: 8px;
+  }
+
+  /* LINKS */
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { color: var(--pink); text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black-soft);
+    border-top: 1px solid var(--black-border);
+    text-align: center;
+    padding: 40px 2rem;
+    font-size: 13px;
+    color: var(--text-hint);
+  }
+
+  footer strong { color: var(--text-muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 52px 1.25rem 60px; }
+    .hero-stats { flex-direction: column; }
+    .hero-stat { border-right: none; border-bottom: 1px solid var(--black-border); }
+    .hero-stat:last-child { border-bottom: none; }
+    main { padding: 0 1.25rem 60px; }
+    .highlight { padding: 24px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <span class="nav-octopus">🐙</span>
+    OES Interview Prep
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#divisions">Divisions</a></li>
+    <li><a href="#funding">Funding</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#succeed">Who succeeds</a></li>
+    <li><a href="#tips">Interview tips</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-octo">🐙</div>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">✦ Candidate Interview Prep</span>
+    <h1>
+      Welcome to<br>
+      <span class="brand-word">Octopus Energy Services</span>
+    </h1>
+    <p class="hero-sub">Everything you need to walk into your interview with confidence. Read this, know us, and let's have a great conversation.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">$9B</span>
+        <span class="hero-stat-label">Valuation</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">7.7M+</span>
+        <span class="hero-stat-label">UK households served</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">70M+</span>
+        <span class="hero-stat-label">Kraken accounts globally</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">100+</span>
+        <span class="hero-stat-label">Awards won</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- EDIT BANNER -->
+  <div class="edit-banner" style="margin-top: 44px;">
+    <span>✏️</span>
+    <div><strong>Hiring team — this document is yours to edit.</strong> Open the HTML file in any text editor to update sections, add team-specific notes, swap in new awards, or customise the interview tips per role.</div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">Who we are</div>
+    <h2>The energy company that actually gives a damn</h2>
+    <p class="section-intro">Octopus Energy Group was founded in 2016 by Greg Jackson, Stuart Jackson, and James Eddison with a mission to make energy simpler, fairer, and greener. In under a decade, we became the UK's largest domestic energy supplier — not by playing it safe, but by completely reimagining how energy companies operate.</p>
+
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>Our mission</h3>
+        <p>To drive a global green energy revolution — making clean energy affordable, reliable, and the default choice for households and businesses everywhere.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>What makes us different</h3>
+        <p>We built our own tech from scratch. Our Kraken platform powers everything — from billing to smart grid management — and gives us capabilities the old guard simply can't match.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Our customers</h3>
+        <p>7.7 million UK households, plus millions more across Germany, France, Spain, Italy, Australia, and the US. We got there through obsessive customer service, not marketing spend.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔬</div>
+        <h3>Octopus Energy Services (OES)</h3>
+        <p>That's us. OES installs smart meters, solar panels, EV chargers, heat pumps, and other clean tech directly into customers' homes. We're where the vision meets the real world.</p>
+      </div>
+    </div>
+
+    <div class="highlight" style="margin-top: 28px;">
+      <p>"Octopus Energy Services is a vital part of the plan to build a sustainable energy supplier fit for the future — super talented engineers solving problems on the ground, installing smart meters and cutting-edge green tech, and turning our vision for a smarter, greener energy system into reality."</p>
+    </div>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section id="divisions">
+    <div class="section-label">The group</div>
+    <h2>How Octopus Energy Group is structured</h2>
+    <p class="section-intro">Octopus Energy Group is the parent company. We operate across the entire post-transition energy value chain through distinct but tightly connected divisions.</p>
+
+    <div class="division-list">
+      <div class="division">
+        <div class="division-dot" style="background: var(--pink);"></div>
+        <div>
+          <div class="division-name">Octopus Energy Retail</div>
+          <div class="division-desc">Supply of electricity and gas to 7.7M+ UK households, plus operations across 8 countries. The UK's single largest domestic energy supplier.</div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-dot" style="background: var(--helio);"></div>
+        <div>
+          <div class="division-name">Octopus Energy Services (OES) — us</div>
+          <div class="division-desc">Smart meter installation, solar panels, EV chargers, heat pumps, and clean home energy technology. Engineers on the ground making the green transition real.</div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-dot" style="background: var(--cyan);"></div>
+        <div>
+          <div class="division-name">Kraken Technologies</div>
+          <div class="division-desc">The proprietary tech platform that powers Octopus — and is now licensed to 70M+ accounts worldwide including E.ON, EDF Energy, and Origin Energy. Being spun off at an $8.65B valuation.</div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-dot" style="background: #a060ff;"></div>
+        <div>
+          <div class="division-name">Octopus Energy Generation</div>
+          <div class="division-desc">A renewables fund manager investing in solar, wind (including a $3.7B offshore wind fund with Tokyo Gas), and other clean energy assets.</div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-dot" style="background: #ffcc00;"></div>
+        <div>
+          <div class="division-name">Octopus Electric Vehicles (OEV)</div>
+          <div class="division-desc">EV leasing, salary sacrifice, and the Electroverse public charging platform — making EV ownership simpler and cheaper.</div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-dot" style="background: #40e0b0;"></div>
+        <div>
+          <div class="division-name">Octopus Energy Heating (OEH)</div>
+          <div class="division-desc">We manufacture our own heat pump — the Coze. Vertical integration that gives us quality control and competitive pricing.</div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-dot" style="background: rgba(255,255,255,0.3);"></div>
+        <div>
+          <div class="division-name">Kraken Flex</div>
+          <div class="division-desc">Smart grid asset management and demand-side flexibility — balancing the grid using batteries, EV chargers, and heat pumps as distributed assets.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="section-label">Products &amp; services</div>
+    <h2>Key products you should know about</h2>
+    <p class="section-intro">Beyond being an energy supplier, Octopus has built a suite of genuinely innovative products. Knowing these shows you understand the wider business.</p>
+
+    <div class="card-grid card-grid-3">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Agile Octopus</h3>
+        <p>A dynamic electricity tariff that tracks wholesale prices — customers shift usage to cheap (or free, or negative-cost!) periods. A flagship differentiator.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌞</div>
+        <h3>Solar &amp; battery</h3>
+        <p>OES installs solar panels and home battery systems, integrated with smart tariffs so customers maximise what they generate.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔌</div>
+        <h3>Smart meters</h3>
+        <p>The core OES workstream. We're one of the UK's biggest smart meter installers — turning a regulatory requirement into a quality customer experience.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚗</div>
+        <h3>Electroverse</h3>
+        <p>A single app and card for thousands of EV public charge points — plus smart home charging that runs at the cheapest overnight times.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏠</div>
+        <h3>Heat pumps (Coze)</h3>
+        <p>We manufacture and install our own heat pump. Backed by the Boiler Upgrade Scheme grant, and integrated with smart tariffs for maximum efficiency.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Kraken platform</h3>
+        <p>The AI-powered tech backbone running billing, customer service, smart grid management, and more — licensed to major utilities worldwide.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNDING -->
+  <section id="funding">
+    <div class="section-label">Funding &amp; scale</div>
+    <h2>A well-backed mission</h2>
+    <p class="section-intro">Octopus Energy has raised nearly $2 billion in funding and is valued at $9 billion. Our investors are climate-aligned — not just financial.</p>
+
+    <div class="funding-timeline">
+      <div class="funding-entry">
+        <div class="funding-date">Dec 2020</div>
+        <div class="funding-title">First external funding round</div>
+        <div class="funding-note">Kickstarted rapid international expansion beyond the UK.</div>
+      </div>
+      <div class="funding-entry">
+        <div class="funding-date">Sep–Dec 2021 · Series E</div>
+        <div class="funding-title">Generation Investment Management &amp; CPP Investments join</div>
+        <div class="funding-note">Al Gore's climate-focused VC and the $700B Canada Pension Plan — a major endorsement of the green energy thesis.</div>
+      </div>
+      <div class="funding-entry">
+        <div class="funding-date">Dec 2023 · Series F</div>
+        <div class="funding-title">$800M raised</div>
+        <div class="funding-note">Led by CPP Investments. Accelerates international growth and technology investment.</div>
+      </div>
+      <div class="funding-entry">
+        <div class="funding-date">May 2024</div>
+        <div class="funding-title">$370M additional · Valuation confirmed at $9B</div>
+        <div class="funding-note">Aware Super (Australian pension fund) joins. Valuation lifted 15% to $9 billion.</div>
+      </div>
+      <div class="funding-entry" style="padding-bottom:0">
+        <div class="funding-date">Total raised</div>
+        <div class="funding-title">~$1.96 billion · $9B valuation</div>
+        <div class="funding-note">Major shareholders: Octopus Group (37.5%), Origin Energy (22.18%), CPP Investments (11.04%), Tokyo Gas (10.02%), Generation IM (9.36%), management &amp; employees (9.4%).</div>
+      </div>
+    </div>
+
+    <div class="stat-box">
+      <div class="section-label" style="margin-bottom:4px;">Financial scale (2024)</div>
+      <div class="stat-box-grid">
+        <div>
+          <div class="stat-box-num">£12.4B</div>
+          <div class="stat-box-label">Annual revenues</div>
+        </div>
+        <div>
+          <div class="stat-box-num">£136M</div>
+          <div class="stat-box-label">EBITDA</div>
+        </div>
+        <div>
+          <div class="stat-box-num">8,000+</div>
+          <div class="stat-box-label">Employees globally</div>
+        </div>
+        <div>
+          <div class="stat-box-num">8</div>
+          <div class="stat-box-label">Countries operating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CULTURE -->
+  <section id="culture">
+    <div class="section-label">Our culture</div>
+    <h2>Culture isn't a poster. It's how we actually work.</h2>
+    <p class="section-intro">Octopus's culture is deliberately loosely articulated — it's a vivid mix of trust, autonomy, and shared mission. Greg Jackson doesn't define it in four bullet points, because it's more alive than that.</p>
+
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Radical autonomy</h3>
+        <p>People are trusted to make real decisions. Engineers on the ground, customer service staff, field operatives — everyone has the authority to do the right thing for the customer without escalating everything.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌱</div>
+        <h3>Shared mission</h3>
+        <p>Everyone here is genuinely motivated by making "a big green dent in the world." This isn't greenwashing — it's why people choose us over higher-paying jobs elsewhere.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">👁</div>
+        <h3>Customer obsession</h3>
+        <p>Award judges have described it as "customer centricity profoundly embedded in culture." If something is bad for the customer, we change it — fast, at any level.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔓</div>
+        <h3>Trust over process</h3>
+        <p>No heavy management layers or endless approval chains. We hire brilliant people and trust them. If you need someone to tell you what to do at every step, OES may not be the right fit.</p>
+      </div>
+    </div>
+
+    <blockquote>
+      "We've created a space that's good for our people — and that shows up in everything. Customer satisfaction, innovation, retention. The 'fluffy stuff' isn't soft at all."
+      <cite>— Greg Jackson, CEO, Octopus Energy Group</cite>
+    </blockquote>
+
+    <div style="padding: 28px; background: var(--black-card); border-radius: var(--radius); border: 1px solid var(--black-border);">
+      <div class="section-label" style="margin-bottom: 14px;">Life at OES — what people say</div>
+      <ul class="culture-list">
+        <li>Glassdoor 5-star rating for culture and benefits</li>
+        <li>The Times Best Places to Work 2026 — 4th consecutive appearance on the list</li>
+        <li>Best Company to Work For (UK Company Culture Awards 2025)</li>
+        <li>Steel drum nights, Pride marches, city light switch-ons — teams celebrate together</li>
+        <li>Strong clarity of goals and strategy, "all metrics met and exceeded" — award judges' words, not ours</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <div class="section-label">Recognition</div>
+    <h2>The UK's most awarded energy supplier</h2>
+    <p class="section-intro">Over 100 awards and counting. Here are the ones worth knowing before your interview.</p>
+
+    <div class="award-grid">
+      <div class="award-badge">
+        <div class="award-icon">⭐</div>
+        <div>
+          <div class="award-title">Which? Recommended Provider</div>
+          <div class="award-body">8 consecutive years — the only energy supplier to achieve this</div>
+        </div>
+      </div>
+      <div class="award-badge">
+        <div class="award-icon">🏆</div>
+        <div>
+          <div class="award-title">CNBC Disruptor 50</div>
+          <div class="award-body">Listed 3 years running: 2023, 2024, 2025</div>
+        </div>
+      </div>
+      <div class="award-badge">
+        <div class="award-icon">📰</div>
+        <div>
+          <div class="award-title">The Times Best Places to Work</div>
+          <div class="award-body">2026 — 4th appearance on the list</div>
+        </div>
+      </div>
+      <div class="award-badge">
+        <div class="award-icon">🌟</div>
+        <div>
+          <div class="award-title">Trustpilot 4.8 stars</div>
+          <div class="award-body">One of the highest-rated energy companies in the UK</div>
+        </div>
+      </div>
+      <div class="award-badge">
+        <div class="award-icon">👥</div>
+        <div>
+          <div class="award-title">Stevie Awards for Great Employers</div>
+          <div class="award-body">Two awards in 2025</div>
+        </div>
+      </div>
+      <div class="award-badge">
+        <div class="award-icon">🥇</div>
+        <div>
+          <div class="award-title">UK CX Awards</div>
+          <div class="award-body">Best Customer Experience, Best CX Culture, Best CX for Vulnerable Customers</div>
+        </div>
+      </div>
+      <div class="award-badge">
+        <div class="award-icon">📈</div>
+        <div>
+          <div class="award-title">FT 1000 Fastest Growing Companies</div>
+          <div class="award-body">One of Europe's fastest growing businesses</div>
+        </div>
+      </div>
+      <div class="award-badge">
+        <div class="award-icon">🏅</div>
+        <div>
+          <div class="award-title">Best Company to Work For</div>
+          <div class="award-body">UK Company Culture Awards 2025 + 3-star Best Companies accreditation</div>
+        </div>
+      </div>
+      <div class="award-badge">
+        <div class="award-icon">⚡</div>
+        <div>
+          <div class="award-title">Ofgem Top Customer Satisfaction</div>
+          <div class="award-body">Ranked #1 energy supplier in Ofgem's Consumer Satisfaction Survey</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO SUCCEEDS -->
+  <section id="succeed">
+    <div class="section-label">Who succeeds here</div>
+    <h2>The kinds of people who thrive at OES</h2>
+    <p class="section-intro">We don't hire to a rigid template — but there are patterns. The people who do best at Octopus Energy Services tend to share these qualities.</p>
+
+    <div class="trait-list">
+      <div class="trait">
+        <div class="trait-mark">🧠</div>
+        <div class="trait-text">
+          <strong>Mission-driven, not just job-driven</strong>
+          <span>You genuinely care about the energy transition. You don't need to be an activist, but you should find the work meaningful beyond the pay cheque.</span>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-mark">🔧</div>
+        <div class="trait-text">
+          <strong>Problem solvers, not rule-followers</strong>
+          <span>When something isn't working, you fix it. You don't wait to be told. Autonomy here means responsibility too.</span>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-mark">💬</div>
+        <div class="trait-text">
+          <strong>Direct communicators</strong>
+          <span>We move fast. People who communicate clearly, flag issues early, and cut through ambiguity do well. Vagueness costs us time we don't have.</span>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-mark">🤗</div>
+        <div class="trait-text">
+          <strong>Customer-obsessed</strong>
+          <span>OES is often the only face-to-face contact a customer has with Octopus. You represent the whole company in someone's home. That matters enormously.</span>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-mark">📚</div>
+        <div class="trait-text">
+          <strong>Always learning</strong>
+          <span>The tech we install is evolving fast — heat pumps, solar, batteries, EVs. People who get energised by learning new things tend to really enjoy it here.</span>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-mark">🤝</div>
+        <div class="trait-text">
+          <strong>Collaborative but self-sufficient</strong>
+          <span>We work in teams but often independently in the field. You should be the kind of person others want to work with — and who doesn't need constant direction.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATCH OUT -->
+  <section id="watchout">
+    <div class="section-label">Things to watch out for</div>
+    <h2>What might not suit you — and that's okay</h2>
+    <p class="section-intro">We'd rather you know upfront than find out six months in. Octopus isn't right for everyone, and that's fine.</p>
+
+    <div class="watchout-list">
+      <div class="watchout">
+        <div class="watchout-icon">⚠️</div>
+        <p><strong>If you need heavy structure and hand-holding</strong> — we move fast and trust people to figure things out. If you need detailed process documents for every situation, it might feel uncomfortable here.</p>
+      </div>
+      <div class="watchout">
+        <div class="watchout-icon">⚠️</div>
+        <p><strong>If the mission doesn't resonate</strong> — lots of people here took a pay cut to join. If climate and clean energy feel like background noise rather than a motivator, you may struggle to connect with the team.</p>
+      </div>
+      <div class="watchout">
+        <div class="watchout-icon">⚠️</div>
+        <p><strong>If you prefer slow, consensus-heavy decisions</strong> — we move quickly and iterate. Decisions get made, things change. If that's stressful rather than exciting, think carefully about the fit.</p>
+      </div>
+      <div class="watchout">
+        <div class="watchout-icon">⚠️</div>
+        <p><strong>If you're not comfortable in customer-facing environments</strong> — in OES roles, being in people's homes and communicating clearly about technical work is essential. It's not a back-office job.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERVIEW TIPS -->
+  <section id="tips">
+    <div class="section-label">Interview tips</div>
+    <h2>How to prepare and what we're looking for</h2>
+    <p class="section-intro">Here's what genuinely impresses us in interviews — and what to prepare.</p>
+
+    <div class="tips-list">
+      <div class="tip">
+        <div class="tip-num">1</div>
+        <div class="tip-text">
+          <strong>Know our tariffs and products</strong>
+          <span>Look up Agile Octopus, our EV tariffs, and our heat pump offer. Being able to talk knowledgeably about what we actually sell shows you've done more than a 10-minute Google.</span>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">2</div>
+        <div class="tip-text">
+          <strong>Have a point of view on the energy transition</strong>
+          <span>You don't need to be an expert, but knowing what's happening — grid challenges, heat pump rollout targets, EV adoption curves — shows genuine interest and will fuel great conversation.</span>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">3</div>
+        <div class="tip-text">
+          <strong>Bring real examples of autonomy and initiative</strong>
+          <span>Think of a time you spotted a problem and fixed it without being asked, or made a call in an ambiguous situation. We love those stories.</span>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">4</div>
+        <div class="tip-text">
+          <strong>Be honest about what you don't know</strong>
+          <span>Intellectual honesty is highly valued here. We'd rather hear "I'm not sure, but here's how I'd find out" than a bluff. Curiosity and humility land well.</span>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">5</div>
+        <div class="tip-text">
+          <strong>Ask us real questions</strong>
+          <span>Come with questions about the team, the challenges we're facing, how success is measured. Candidates who are evaluating us as much as we're evaluating them tend to be the best fits.</span>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">6</div>
+        <div class="tip-text">
+          <strong>Know OES specifically, not just Octopus Energy</strong>
+          <span>We're the installation and services arm — smart meters, solar, EV chargers, heat pumps. Know the distinction between OES and the wider group. It matters that you're here for the right reasons.</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; padding: 28px; background: var(--black-card); border-radius: var(--radius); border: 1px solid var(--black-border);">
+      <div class="section-label" style="margin-bottom: 14px;">Useful links to read before your interview</div>
+      <ul class="culture-list">
+        <li><a href="https://octopus.energy">octopus.energy</a> — explore our customer-facing tariffs and products</li>
+        <li><a href="https://octopusenergy.group">octopusenergy.group</a> — the Group's corporate site, including our annual report</li>
+        <li><a href="https://octopus.energy/blog">Our blog</a> — great for understanding how we think and talk</li>
+        <li><a href="https://octopus.energy/blog/Octopus-energy-services-CEO/">The OES story</a> — a great read on what OES is and why it exists</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Octopus Energy Services</strong> · Candidate Interview Prep<br>
+  <span style="margin-top: 8px; display: block;">Internal use only. Update annually or when significant changes occur. Last updated: 2025.</span>
+</footer>
+
+</body>
+</html>
